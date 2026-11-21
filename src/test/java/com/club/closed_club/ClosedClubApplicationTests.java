@@ -4,38 +4,26 @@ package com.club.closed_club;
 import com.club.closed_club.entity.IMemberRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 import com.jayway.jsonpath.JsonPath;
-import org.testcontainers.utility.DockerImageName;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import com.club.closed_club.entity.Member;
-
-
 import java.util.UUID;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
-@SpringBootTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
-@AutoConfigureMockMvc
-@Import(ClosedClubApplicationTests.PostgresTestConfiguration.class)
-class ClosedClubApplicationTests {
+
+class ClosedClubApplicationTests extends AbstractIntegrationTest{
 
 	@Autowired
 	private MockMvc mockMvc;
 
 	@Autowired
 	private IMemberRepository memberRepository;
+
 
 
 	@Test
@@ -165,16 +153,5 @@ class ClosedClubApplicationTests {
 				.andExpect(jsonPath("$.qrToken").exists());
 	}
 
-
-	@TestConfiguration(proxyBeanMethods = false)
-	static class PostgresTestConfiguration {
-
-		@Bean
-		@ServiceConnection
-		PostgreSQLContainer postgresContainer() {
-			return new PostgreSQLContainer(
-					DockerImageName.parse("postgres:16-alpine"));
-		}
-	}
-
 }
+
